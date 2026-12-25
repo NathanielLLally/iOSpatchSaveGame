@@ -1,0 +1,16 @@
+#!/bin/sh
+
+
+SEARCH_NGRAM=$1
+if [ -z "$SEARCH_NGRAM" ]; then
+  echo "$0 search_term"
+  exit
+fi
+RS=$(ideviceinstaller list | grep -i $SEARCH_NGRAM | sed 's/"/ /g')
+
+PKG=$(echo $RS | awk -F', ' '{print $1}')
+VER=$(echo $RS | awk -F', ' '{print $2}')
+DESC=$(echo $RS | awk -F', ' '{print $3}')
+
+echo -e "# $DESC v$VER\nexport PATCH_PACKAGE=$PKG"
+echo -e "echo PATCH_PACKAGE=$PATCH_PACKAGE"
